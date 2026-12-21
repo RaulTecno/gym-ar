@@ -5,95 +5,176 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>GYM AR – Gimnasio aumentado</title>
   <meta name="description" content="Escanea los carteles del gimnasio y aprende a realizar cada ejercicio.">
+
   <style>
-    html, body {margin: 0; width: 100%; height: 100%; overflow: hidden; font-family: Arial, sans-serif; background: transparent;}
-    #welcome {
-      position: fixed; z-index: 20; inset: 0; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; padding: 24px; text-align: center;
-      color: white; background: linear-gradient(145deg, #101820, #1d3940);
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: transparent;
     }
-    #welcome h1 { font-size: 2.4rem; margin: 0 0 8px; letter-spacing: 2px; }
-    #welcome p { max-width: 520px; line-height: 1.5; }
+
+    #welcome {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(145deg, #101820, #1d3940);
+    }
+
+    #welcome h1 {
+      font-size: 2.4rem;
+      margin: 0 0 8px;
+      letter-spacing: 2px;
+    }
+
+    #welcome p {
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
     button {
-      border: 0; border-radius: 999px; padding: 14px 22px; font-size: 1rem;
-      font-weight: bold; background: #a3e635; color: #17220b; cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: bold;
+      background: #a3e635;
+      color: #17220b;
+      cursor: pointer;
       margin: 8px;
     }
+
+    button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
     #hint {
-      position: fixed; z-index: 10; top: 12px; left: 5%; width: 90%;
-      color: white; text-align: center; background: rgba(0,0,0,.62);
-      border-radius: 12px; padding: 10px 8px; box-sizing: border-box;
-      font-size: 14px; pointer-events: none;
+      position: fixed;
+      z-index: 10;
+      top: 12px;
+      left: 5%;
+      width: 90%;
+      color: white;
+      text-align: center;
+      background: rgba(0,0,0,.62);
+      border-radius: 12px;
+      padding: 10px 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+      pointer-events: none;
     }
+
     #sound {
-      position: fixed; z-index: 12; bottom: 22px; left: 50%; transform: translateX(-50%);
-      display: none; background: #fff; color: #111; box-shadow: 0 2px 12px #0006;
+      position: fixed;
+      z-index: 12;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      background: #fff;
+      color: #111;
+      box-shadow: 0 2px 12px #0006;
     }
-    #status { position: fixed; z-index: 11; bottom: 8px; left: 0; width: 100%; text-align: center;
-      color: white; font-size: 12px; text-shadow: 0 1px 3px #000; pointer-events: none; }
-  
+
+    #status {
+      position: fixed;
+      z-index: 11;
+      bottom: 8px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 12px;
+      text-shadow: 0 1px 3px #000;
+      pointer-events: none;
+    }
   </style>
 
-  <!-- Versiones fijadas para que la plantilla sea reproducible -->
-<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <!-- Cargar A-Frame antes de la integración de MindAR -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
+
 <body>
   <section id="welcome">
     <h1>GYM AR</h1>
     <h2>El gimnasio cobra vida</h2>
-    <p>Aprende a realizar los ejercicios escaneando los carteles con la cámara de tu móvil.</p>
+    <p>Aprende a realizar los ejercicios escaneando los carteles del gimnasio con la cámara de tu móvil.</p>
     <p><strong>Instrucciones:</strong> permite el acceso a la cámara y apunta al cartel completo, con buena luz.</p>
-    <button id="start">INICIAR REALIDAD AUMENTADA</button>
+    <button id="start" type="button">INICIAR REALIDAD AUMENTADA</button>
     <p style="font-size:12px">Necesitas conexión a Internet y un navegador actualizado.</p>
   </section>
 
   <div id="hint">Apunta la cámara a uno de los carteles GYM AR</div>
-  <button id="sound">Desactivar sonido</button>
+  <button id="sound" type="button">Desactivar sonido</button>
   <div id="status">Esperando a reconocer un cartel…</div>
 
   <a-scene
-  mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: #hint; filterMinCF: 0.0001; filterBeta: 0.001"
-  color-space="sRGB"
-  renderer="colorManagement: true"
-  vr-mode-ui="enabled: false"
-  device-orientation-permission-ui="enabled: false">
-  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-  
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: #hint; filterMinCF: 0.0001; filterBeta: 0.001"
+    color-space="sRGB"
+    renderer="colorManagement: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
     <a-assets id="video-assets">
-      <video id="video0" src="./videos/video1.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video1" src="./videos/video2.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video2" src="./videos/video3.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video3" src="./videos/video4.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video4" src="./videos/video5.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video5" src="./videos/video6.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video6" src="./videos/video7.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video7" src="./videos/video8.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video8" src="./videos/video9.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
-      <video id="video9" src="./videos/video10.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video0"  src="./videos/video1.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video1"  src="./videos/video2.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video2"  src="./videos/video3.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video3"  src="./videos/video4.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video4"  src="./videos/video5.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video5"  src="./videos/video6.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video6"  src="./videos/video7.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video7"  src="./videos/video8.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video8"  src="./videos/video9.mp4"  preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video9"  src="./videos/video10.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
       <video id="video10" src="./videos/video11.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
       <video id="video11" src="./videos/video12.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video12" src="./videos/video13.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video13" src="./videos/video14.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video14" src="./videos/video15.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video15" src="./videos/video16.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video16" src="./videos/video17.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video17" src="./videos/video18.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video18" src="./videos/video19.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video19" src="./videos/video20.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video20" src="./videos/video21.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video21" src="./videos/video22.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video22" src="./videos/video23.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video23" src="./videos/video24.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
+      <video id="video24" src="./videos/video25.mp4" preload="none" loop playsinline webkit-playsinline crossorigin="anonymous"></video>
     </a-assets>
   </a-scene>
 
   <script>
     /*
-      CONFIGURACIÓN DE LOS EJERCICIOS
-      targetIndex = orden exacto de las imágenes al crear targets.mind:
+      IMPORTANTE:
+      targetIndex debe coincidir con el orden de las imágenes al crear targets.mind:
       primera imagen = 0, segunda = 1, tercera = 2, etc.
-      videoId = id del elemento <video> de a-assets.
+      videoId identifica el vídeo correspondiente en a-assets.
     */
     const EXERCISES = [
-      { targetIndex: 0, videoId: "video0", title: "Ejercicio 1 – CAMBIAR NOMBRE" },
-      { targetIndex: 1, videoId: "video1", title: "Ejercicio 2 – CAMBIAR NOMBRE" },
-      { targetIndex: 2, videoId: "video2", title: "Ejercicio 3 – CAMBIAR NOMBRE" },
-      { targetIndex: 3, videoId: "video3", title: "Ejercicio 4 – CAMBIAR NOMBRE" },
-      { targetIndex: 4, videoId: "video4", title: "Ejercicio 5 – CAMBIAR NOMBRE" },
-      { targetIndex: 5, videoId: "video5", title: "Ejercicio 6 – CAMBIAR NOMBRE" },
-      { targetIndex: 6, videoId: "video6", title: "Ejercicio 7 – CAMBIAR NOMBRE" },
-      { targetIndex: 7, videoId: "video7", title: "Ejercicio 8 – CAMBIAR NOMBRE" },
-      { targetIndex: 8, videoId: "video8", title: "Ejercicio 9 – CAMBIAR NOMBRE" },
-      { targetIndex: 9, videoId: "video9", title: "Ejercicio 10 – CAMBIAR NOMBRE" },
+      { targetIndex: 0,  videoId: "video0",  title: "Ejercicio 1 – CAMBIAR NOMBRE" },
+      { targetIndex: 1,  videoId: "video1",  title: "Ejercicio 2 – CAMBIAR NOMBRE" },
+      { targetIndex: 2,  videoId: "video2",  title: "Ejercicio 3 – CAMBIAR NOMBRE" },
+      { targetIndex: 3,  videoId: "video3",  title: "Ejercicio 4 – CAMBIAR NOMBRE" },
+      { targetIndex: 4,  videoId: "video4",  title: "Ejercicio 5 – CAMBIAR NOMBRE" },
+      { targetIndex: 5,  videoId: "video5",  title: "Ejercicio 6 – CAMBIAR NOMBRE" },
+      { targetIndex: 6,  videoId: "video6",  title: "Ejercicio 7 – CAMBIAR NOMBRE" },
+      { targetIndex: 7,  videoId: "video7",  title: "Ejercicio 8 – CAMBIAR NOMBRE" },
+      { targetIndex: 8,  videoId: "video8",  title: "Ejercicio 9 – CAMBIAR NOMBRE" },
+      { targetIndex: 9,  videoId: "video9",  title: "Ejercicio 10 – CAMBIAR NOMBRE" },
       { targetIndex: 10, videoId: "video10", title: "Ejercicio 11 – CAMBIAR NOMBRE" },
       { targetIndex: 11, videoId: "video11", title: "Ejercicio 12 – CAMBIAR NOMBRE" },
       { targetIndex: 12, videoId: "video12", title: "Ejercicio 13 – CAMBIAR NOMBRE" },
@@ -112,56 +193,40 @@
     ];
 
     const scene = document.querySelector("a-scene");
-    const startButton = document.querySelector("#start");
-    const welcome = document.querySelector("#welcome");
-    const soundButton = document.querySelector("#sound");
-    const statusText = document.querySelector("#status");
+    const startButton = document.getElementById("start");
+    const welcome = document.getElementById("welcome");
+    const soundButton = document.getElementById("sound");
+    const statusText = document.getElementById("status");
+
+    // El sonido comienza habilitado. Chrome puede exigir una interacción adicional
+    // para permitir audio si bloquea la reproducción automática.
+    let soundEnabled = true;
     let activeVideo = null;
     let activeTitle = "";
-
-    let soundEnabled = true;
-    let currentVideo = null;
-
-    const soundBtn = document.getElementById("soundBtn");
+    let targetsBuilt = false;
 
     function updateSoundButton() {
-      soundBtn.textContent = soundEnabled ? "Desactivar sonido" : "Activar sonido";
+      soundButton.textContent = soundEnabled ? "Desactivar sonido" : "Activar sonido";
+      soundButton.setAttribute("aria-label", soundButton.textContent);
     }
 
-    soundBtn.addEventListener("click", async () => {
-     soundEnabled = !soundEnabled;
-
-     if (currentVideo) {
-        currentVideo.muted = !soundEnabled;
-
-        if (soundEnabled) {
-          try {
-            await currentVideo.play();
-          } catch (error) {
-          alert("Chrome no ha permitido activar el sonido. Vuelve a pulsar el botón.");
-          soundEnabled = false;
-          currentVideo.muted = true;
-          }
-        }
-    }
-
-    updateSoundButton();
-  });
-
- updateSoundButton();
-
-    
     function stopAllVideos() {
       document.querySelectorAll("#video-assets video").forEach(video => {
         video.pause();
-        video.muted = false;
-        try { video.currentTime = 0; } catch (e) {}
+        try {
+          video.currentTime = 0;
+        } catch (error) {
+          // Algunos navegadores aún no permiten cambiar currentTime antes de cargar el vídeo.
+        }
       });
       activeVideo = null;
       soundButton.style.display = "none";
     }
 
     function buildTargets() {
+      if (targetsBuilt) return;
+      targetsBuilt = true;
+
       EXERCISES.forEach(item => {
         const video = document.getElementById(item.videoId);
         if (!video) {
@@ -172,37 +237,54 @@
         const target = document.createElement("a-entity");
         target.setAttribute("mindar-image-target", `targetIndex: ${item.targetIndex}`);
 
-        // Ventana de vídeo 16:9 situada ligeramente por encima del cartel.
+        // Superficie 16:9 para vídeos horizontales.
         const plane = document.createElement("a-video");
         plane.setAttribute("src", `#${item.videoId}`);
-        plane.setAttribute("width", "0.7875");
-        plane.setAttribute("height", "1.4");
+        plane.setAttribute("width", "1.4");
+        plane.setAttribute("height", "0.7875");
         plane.setAttribute("position", "0 0 0.08");
         plane.setAttribute("rotation", "0 0 0");
         target.appendChild(plane);
         scene.appendChild(target);
-        
-        target.addEventListener("targetFound", () => {
+
+        target.addEventListener("targetFound", async () => {
           stopAllVideos();
           activeVideo = video;
           activeTitle = item.title;
+
           video.muted = !soundEnabled;
-          video.currentTime = 0;
-          
-          video.play().then(() => {
-            statusText.textContent = activeTitle + " · Pulsa «Desactivar sonido» si no quieres oír la explicación.";
-            soundButton.style.display = "block";
-          }).catch(error => {
-            statusText.textContent = "Cartel reconocido.";
-            soundButton.style.display = "block";
-            console.warn("El navegador no ha iniciado el vídeo automáticamente:", error);
-          });
+          try {
+            video.currentTime = 0;
+          } catch (error) {}
+
+          soundButton.style.display = "block";
+          updateSoundButton();
+
+          try {
+            await video.play();
+            statusText.textContent = activeTitle;
+          } catch (error) {
+            console.warn("No se pudo iniciar el vídeo con sonido:", error);
+
+            // Si Chrome bloquea el audio automático, seguimos con el vídeo en silencio.
+            // El visitante puede tocar «Activar sonido» para intentarlo de nuevo.
+            soundEnabled = false;
+            video.muted = true;
+            updateSoundButton();
+
+            try {
+              await video.play();
+              statusText.textContent = activeTitle + " · Toca «Activar sonido» para escuchar.";
+            } catch (mutedError) {
+              statusText.textContent = "Cartel reconocido, pero no se pudo reproducir el vídeo.";
+              console.error("Tampoco se pudo iniciar el vídeo en silencio:", mutedError);
+            }
+          }
         });
 
         target.addEventListener("targetLost", () => {
           if (activeVideo === video) {
             video.pause();
-            video.muted = false;
             activeVideo = null;
             soundButton.style.display = "none";
             statusText.textContent = "Apunta la cámara a otro cartel GYM AR.";
@@ -211,10 +293,38 @@
       });
     }
 
-    buildTargets();
+    // Un único controlador: alterna entre activar y desactivar el sonido.
+    soundButton.addEventListener("click", async () => {
+      soundEnabled = !soundEnabled;
+
+      if (activeVideo) {
+        activeVideo.muted = !soundEnabled;
+
+        if (soundEnabled) {
+          try {
+            // Esta reproducción se solicita directamente desde el toque del visitante.
+            await activeVideo.play();
+            statusText.textContent = activeTitle + " · Sonido activado.";
+          } catch (error) {
+            soundEnabled = false;
+            activeVideo.muted = true;
+            statusText.textContent = "Chrome ha bloqueado el sonido. Vuelve a tocar «Activar sonido».";
+            console.warn("No se pudo activar el sonido:", error);
+          }
+        } else {
+          statusText.textContent = activeTitle + " · Sonido desactivado.";
+        }
+      }
+
+      updateSoundButton();
+    });
+
+    updateSoundButton();
 
     startButton.addEventListener("click", async () => {
-      welcome.style.display = "none";
+      startButton.disabled = true;
+      startButton.textContent = "INICIANDO…";
+
       try {
         if (!scene.hasLoaded) {
           await new Promise(resolve => {
@@ -222,32 +332,25 @@
           });
         }
 
+        buildTargets();
+
         const arSystem = scene.systems["mindar-image-system"];
-        console.log("A-Frame cargado:", !!window.AFRAME);
-        console.log("Sistema MindAR:", arSystem);
         if (!arSystem) {
-          console.error("Sistemas disponibles:", scene.systems);
-          alert("MindAR no se ha cargado correctamente. Comprueba las librerías.");
-          return;
+          console.error("Sistemas disponibles en A-Frame:", scene.systems);
+          throw new Error("MindAR no se ha cargado. Comprueba la conexión y las librerías.");
         }
+
         await arSystem.start();
+
+        welcome.style.display = "none";
         statusText.textContent = "Cámara activa. Busca un cartel GYM AR.";
       } catch (error) {
-        console.error(error);
+        console.error("Error al iniciar GYM AR:", error);
         welcome.style.display = "flex";
-        alert("Error de cámara: " + error.name + " — " + error.message);
-      }
-    });
-
-    soundButton.addEventListener("click", async () => {
-      if (!activeVideo) return;
-      try {
-        activeVideo.muted = true;
-        await activeVideo.play();
-        soundButton.textContent = "Sonido apagado";
-        statusText.textContent = activeTitle;
-      } catch (error) {
-        alert("No se ha podido desactivar el sonido. Toca de nuevo el botón.");
+        alert("No se pudo iniciar GYM AR: " + (error.message || error.name || error));
+      } finally {
+        startButton.disabled = false;
+        startButton.textContent = "INICIAR REALIDAD AUMENTADA";
       }
     });
   </script>
