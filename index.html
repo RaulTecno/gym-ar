@@ -54,13 +54,9 @@
   <div id="status">Esperando a reconocer un cartel…</div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: #hint; filterMinCF: 0.0001; filterBeta: 0.001"
-    color-space="sRGB"
-    renderer="colorManagement: true, physicallyCorrectLights"
-    vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false"
-    embedded>
-
+  mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: #hint; filterMinCF: 0.0001; filterBeta: 0.001"
+  embedded vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  
     <a-assets id="video-assets">
       <video id="video0" src="./videos/video1.mp4" preload="none" loop muted playsinline webkit-playsinline crossorigin="anonymous"></video>
       <video id="video1" src="./videos/video2.mp4" preload="none" loop muted playsinline webkit-playsinline crossorigin="anonymous"></video>
@@ -193,6 +189,11 @@
         }
 
         const arSystem = scene.systems["mindar-image-system"];
+        if (!arSystem) {
+          console.error("Sistemas disponibles:", scene.systems);
+          alert("MindAR no se ha cargado correctamente. Comprueba las librerías.");
+          return;
+        }
         await arSystem.start();
         statusText.textContent = "Cámara activa. Busca un cartel GYM AR.";
       } catch (error) {
