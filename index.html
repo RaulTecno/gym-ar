@@ -36,7 +36,6 @@
 
   <!-- Versiones fijadas para que la plantilla sea reproducible -->
 <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-
 <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
 <body>
@@ -53,8 +52,12 @@
   <button id="sound">Activar sonido</button>
   <div id="status">Esperando a reconocer un cartel…</div>
 
-  <a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: #hint; filterMinCF: 0.0001; filterBeta: 0.001"  vr-mode-ui="enabled: false"  device-orientation-permission-ui="enabled: false">
-
+  <a-scene
+  mindar-image="imageTargetSrc: ./targets.mind; autoStart: false; uiScanning: #hint; filterMinCF: 0.0001; filterBeta: 0.001"
+  color-space="sRGB"
+  renderer="colorManagement: true"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false">
   <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
   
     <a-assets id="video-assets">
