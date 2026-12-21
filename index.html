@@ -119,6 +119,38 @@
     let activeVideo = null;
     let activeTitle = "";
 
+    let soundEnabled = true;
+    let currentVideo = null;
+
+    const soundBtn = document.getElementById("soundBtn");
+
+    function updateSoundButton() {
+      soundBtn.textContent = soundEnabled ? "Desactivar sonido" : "Activar sonido";
+    }
+
+    soundBtn.addEventListener("click", async () => {
+     soundEnabled = !soundEnabled;
+
+     if (currentVideo) {
+        currentVideo.muted = !soundEnabled;
+
+        if (soundEnabled) {
+          try {
+            await currentVideo.play();
+          } catch (error) {
+          alert("Chrome no ha permitido activar el sonido. Vuelve a pulsar el botón.");
+          soundEnabled = false;
+          currentVideo.muted = true;
+          }
+        }
+    }
+
+    updateSoundButton();
+  });
+
+ updateSoundButton();
+
+    
     function stopAllVideos() {
       document.querySelectorAll("#video-assets video").forEach(video => {
         video.pause();
@@ -150,11 +182,23 @@
         target.appendChild(plane);
         scene.appendChild(target);
 
+        
+        
+    
+
+video.play().catch(async () => {
+  soundEnabled = false;
+  video.muted = true;
+  await video.play();
+  updateSoundButton();
+});
+        
+        
         target.addEventListener("targetFound", () => {
           stopAllVideos();
           activeVideo = video;
           activeTitle = item.title;
-          video.muted = true;
+          video.muted = !soundEnabled;
           video.currentTime = 0;
           video.play().then(() => {
             statusText.textContent = activeTitle + " · Pulsa «Desactivar sonido» si no quieres oír la explicación.";
@@ -163,6 +207,12 @@
             statusText.textContent = "Cartel reconocido.";
             soundButton.style.display = "block";
             console.warn("El navegador no ha iniciado el vídeo automáticamente:", error);
+          });
+          video.play().catch(async () => {
+            soundEnabled = false;
+            video.muted = true;
+            await video.play();
+            updateSoundButton();
           });
         });
 
