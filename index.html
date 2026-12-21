@@ -157,10 +157,10 @@
           video.muted = true;
           video.currentTime = 0;
           video.play().then(() => {
-            statusText.textContent = activeTitle + " · Pulsa «Activar sonido» si quieres oír la explicación.";
+            statusText.textContent = activeTitle + " · Pulsa «Desactivar sonido» si no quieres oír la explicación.";
             soundButton.style.display = "block";
           }).catch(error => {
-            statusText.textContent = "Cartel reconocido. Toca «Activar sonido» o vuelve a enfocar el cartel.";
+            statusText.textContent = "Cartel reconocido.";
             soundButton.style.display = "block";
             console.warn("El navegador no ha iniciado el vídeo automáticamente:", error);
           });
@@ -169,7 +169,7 @@
         target.addEventListener("targetLost", () => {
           if (activeVideo === video) {
             video.pause();
-            video.muted = true;
+            video.muted = false;
             activeVideo = null;
             soundButton.style.display = "none";
             statusText.textContent = "Apunta la cámara a otro cartel GYM AR.";
@@ -209,12 +209,12 @@
     soundButton.addEventListener("click", async () => {
       if (!activeVideo) return;
       try {
-        activeVideo.muted = false;
+        activeVideo.muted = true;
         await activeVideo.play();
-        soundButton.textContent = "Sonido activado";
+        soundButton.textContent = "Sonido apagado";
         statusText.textContent = activeTitle;
       } catch (error) {
-        alert("No se ha podido activar el sonido. Toca de nuevo el botón.");
+        alert("No se ha podido desactivar el sonido. Toca de nuevo el botón.");
       }
     });
   </script>
