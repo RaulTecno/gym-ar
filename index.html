@@ -198,7 +198,7 @@
       } catch (error) {
         console.error(error);
         welcome.style.display = "flex";
-        alert("No se pudo iniciar la cámara. Comprueba los permisos del navegador y que la página se abre mediante HTTPS.");
+        alert("Error de cámara: " + error.name + " — " + error.message);
       }
     });
 
