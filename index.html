@@ -181,18 +181,6 @@
         plane.setAttribute("rotation", "0 0 0");
         target.appendChild(plane);
         scene.appendChild(target);
-
-        
-        
-    
-
-video.play().catch(async () => {
-  soundEnabled = false;
-  video.muted = true;
-  await video.play();
-  updateSoundButton();
-});
-        
         
         target.addEventListener("targetFound", () => {
           stopAllVideos();
