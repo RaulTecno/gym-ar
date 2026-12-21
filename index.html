@@ -49,7 +49,7 @@
   </section>
 
   <div id="hint">Apunta la cámara a uno de los carteles GYM AR</div>
-  <button id="sound">Activar sonido</button>
+  <button id="sound">Desactivar sonido</button>
   <div id="status">Esperando a reconocer un cartel…</div>
 
   <a-scene
@@ -122,7 +122,7 @@
     function stopAllVideos() {
       document.querySelectorAll("#video-assets video").forEach(video => {
         video.pause();
-        video.muted = true;
+        video.muted = false;
         try { video.currentTime = 0; } catch (e) {}
       });
       activeVideo = null;
