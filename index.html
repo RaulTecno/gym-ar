@@ -186,6 +186,12 @@
     startButton.addEventListener("click", async () => {
       welcome.style.display = "none";
       try {
+        if (!scene.hasLoaded) {
+          await new Promise(resolve => {
+            scene.addEventListener("loaded", resolve, { once: true });
+          });
+        }
+
         const arSystem = scene.systems["mindar-image-system"];
         await arSystem.start();
         statusText.textContent = "Cámara activa. Busca un cartel GYM AR.";
