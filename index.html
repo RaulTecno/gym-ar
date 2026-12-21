@@ -189,11 +189,13 @@
           video.muted = !soundEnabled;
           video.currentTime = 0;
           
-          video.play().catch(async () => {
-            soundEnabled = false;
-            video.muted = true;
-            await video.play();
-            updateSoundButton();
+          video.play().then(() => {
+            statusText.textContent = activeTitle + " · Pulsa «Desactivar sonido» si no quieres oír la explicación.";
+            soundButton.style.display = "block";
+          }).catch(error => {
+            statusText.textContent = "Cartel reconocido.";
+            soundButton.style.display = "block";
+            console.warn("El navegador no ha iniciado el vídeo automáticamente:", error);
           });
         });
 
